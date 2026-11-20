@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Очередь на лабу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Очередь на лабу</h1>
+    <p>Выбери очередь и встань в неё. Первый в списке сдаёт сейчас.</p>
+  </header>
+
+  <section class="who" aria-label="Твоё имя">
+    <div class="field">
+      <label for="name">Твоё имя в очереди</label>
+      <input id="name" type="text" maxlength="40" autocomplete="name" placeholder="Например, Аня Петрова">
+    </div>
+    <p class="note">Имя запоминается в этом браузере. В каждую очередь можно встать один раз.</p>
+  </section>
+
+  <p id="mode" class="mode"></p>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <main id="lanes" class="lanes"></main>
+
+  <footer>Когда сдал, нажми «Сдал(а)», и очередь сдвинется.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

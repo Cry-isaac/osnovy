@@ -1,0 +1,14 @@
+D:\Programs\Programing\Univer\C#\NewProject\bin\Debug\net10.0\NewProject.exe
+D:\Programs\Programing\Univer\C#\NewProject\bin\Debug\net10.0\NewProject.deps.json
+D:\Programs\Programing\Univer\C#\NewProject\bin\Debug\net10.0\NewProject.runtimeconfig.json
+D:\Programs\Programing\Univer\C#\NewProject\bin\Debug\net10.0\NewProject.dll
+D:\Programs\Programing\Univer\C#\NewProject\bin\Debug\net10.0\NewProject.pdb
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.AssemblyInfoInputs.cache
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.AssemblyInfo.cs
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.csproj.CoreCompileInputs.cache
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.dll
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\refint\NewProject.dll
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.pdb
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\NewProject.genruntimeconfig.cache
+D:\Programs\Programing\Univer\C#\NewProject\obj\Debug\net10.0\ref\NewProject.dll
