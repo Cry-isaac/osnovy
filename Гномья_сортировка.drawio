@@ -1,0 +1,233 @@
+<mxfile host="app.diagrams.net" modified="2026-11-20T19:50:00.000Z" agent="OpenCode" version="24.7.17" type="device">
+  <diagram id="gnome-sort-methods" name="Гномья сортировка">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Гномья сортировка — блок-схема алгоритма, разбитая на методы" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#23395D;" vertex="1" parent="1">
+          <mxGeometry x="40" y="15" width="1600" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bgMain" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#9AA5B1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="380" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="lblMain" value="Метод main() — точка входа" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#33475B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="380" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bgGnome" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#9AA5B1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="90" width="740" height="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="lblGnome" value="Метод gnomeSort(A, n) — основной цикл" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#33475B;" vertex="1" parent="1">
+          <mxGeometry x="460" y="55" width="740" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bgSwap" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F9FC;strokeColor=#9AA5B1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="90" width="340" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="lblSwap" value="Метод swap(A, i, j) — обмен" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#33475B;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="55" width="340" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mainStart" value="Начало" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="130" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mainInput" value="Ввод массива A и n" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;perimeter=parallelogramPerimeter;" vertex="1" parent="1">
+          <mxGeometry x="80" y="220" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mainCall" value="gnomeSort(A, n)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="320" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mainOutput" value="Вывод массива A" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;perimeter=parallelogramPerimeter;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mainEnd" value="Конец" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="520" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gEntry" value="Вход в gnomeSort(A, n)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="130" width="620" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gInit" value="i ← 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="680" y="220" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gCond1" value="i &lt; n ?" style="shape=diamond;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="640" y="310" width="380" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="gCond2" value="i = 0  или  A[i−1] ≤ A[i] ?" style="shape=diamond;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="450" width="540" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="gInc" value="i ← i + 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="680" y="610" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gSwapCall" value="swap(A, i−1, i)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="700" width="460" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gDec" value="i ← i − 1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="680" y="880" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gReturn" value="Возврат в main" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="980" width="620" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sEntry" value="Вход в swap" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="160" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sTemp" value="t ← A[i]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="260" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sAij" value="A[i] ← A[j]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="350" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sAjt" value="A[j] ← t" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="440" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sReturn" value="Возврат в gnomeSort" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="540" width="260" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="Идея гномьей сортировки:&#10;Сравниваем соседние элементы A[i−1] и A[i]. Если A[i−1] &gt; A[i], меняем их местами и отступаем назад (i ← i−1). Иначе — шаг вперёд (i ← i + 1).&#10;&#10;Сложность: O(n²) в среднем, O(n) если массив уже отсортирован." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;align=left;verticalAlign=top;spacing=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="690" width="380" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legendBg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#9AA5B1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="760" width="340" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="legendTitle" value="Условные обозначения" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#33475B;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="770" width="310" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="810" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legT1" value="Старт / стоп" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="810" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;perimeter=parallelogramPerimeter;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="850" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legT2" value="Ввод / вывод" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="850" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="890" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legT3" value="Действие" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="890" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" value="" style="shape=diamond;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="930" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legT4" value="Условие" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="930" width="220" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE5CD;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="1265" y="970" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legT5" value="Вызов метода" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="970" width="220" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eMain1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="mainStart" target="mainInput">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eMain2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="mainInput" target="mainCall">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eMainCall" value="вызов" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mainCall" target="gEntry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="350" />
+              <mxPoint x="450" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eGnomeReturn" value="возврат" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gReturn" target="mainOutput">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="1005" />
+              <mxPoint x="20" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eMain4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="mainOutput" target="mainEnd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eG1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="gEntry" target="gInit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eG2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="gInit" target="gCond1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eG3" value="да" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gCond1" target="gCond2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eG4" value="нет" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="gCond1" target="gReturn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="360" />
+              <mxPoint x="1190" y="1005" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eG5" value="да" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gCond2" target="gInc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eG6" value="нет" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B85450;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="gCond2" target="gSwapCall">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="505" />
+              <mxPoint x="1130" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eG7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7F8C8D;strokeWidth=2;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="gInc" target="gCond1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="635" />
+              <mxPoint x="1160" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eG8" value="вызов" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D79B00;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gSwapCall" target="sEntry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="730" />
+              <mxPoint x="1210" y="185" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eG9" value="возврат" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D79B00;strokeWidth=2;labelBackgroundColor=#FFFFFF;fontSize=12;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="sReturn" target="gDec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="565" />
+              <mxPoint x="1120" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eG10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7F8C8D;strokeWidth=2;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="gDec" target="gCond1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="905" />
+              <mxPoint x="500" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="eS1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="sEntry" target="sTemp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eS2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="sTemp" target="sAij">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eS3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="sAij" target="sAjt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eS4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#355C7D;strokeWidth=2;" edge="1" parent="1" source="sAjt" target="sReturn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
