@@ -1,0 +1,15 @@
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.AssemblyInfoInputs.cache
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.AssemblyInfo.cs
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.csproj.CoreCompileInputs.cache
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.sourcelink.json
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\bin\Debug\net10.0\5lab.exe
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\bin\Debug\net10.0\5lab.deps.json
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\bin\Debug\net10.0\5lab.runtimeconfig.json
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\bin\Debug\net10.0\5lab.dll
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\bin\Debug\net10.0\5lab.pdb
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.dll
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\refint\5lab.dll
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.pdb
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\5lab.genruntimeconfig.cache
+D:\Programs\Programing\Univer\C#\osnovy\Main\5lab\obj\Debug\net10.0\ref\5lab.dll
