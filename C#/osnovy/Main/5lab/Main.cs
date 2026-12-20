@@ -7,22 +7,34 @@ using System.Threading;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
+/// <summary>
+/// Точка входа в программу и главное меню.
+/// </summary>
 class Program
 {
     private static int listSize = 10;
     private static MethodsSortGame? sortGame;
 
+    /// <summary>
+    /// Запускает игру «Отгадай ответ».
+    /// </summary>
     static void Game1()
     {
         MethodsGuessingGame.GuessingGame();
     }
 
+    /// <summary>
+    /// Выводит информацию об авторе.
+    /// </summary>
     static void Game2()
     {
         Console.WriteLine();
         Console.WriteLine("Никаноров Артемий Сергеевич - 09.03.01 ИВТ");
     }
 
+    /// <summary>
+    /// Запускает игру «Сортировка массива» с размером, введённым пользователем.
+    /// </summary>
     static void Game3()
     {
         listSize = Check.CheckListSize();
@@ -30,11 +42,18 @@ class Program
         sortGame.SortGame();
     }
 
+    /// <summary>
+    /// Запускает игру «Змейка».
+    /// </summary>
     static void Game4()
     {
         Game.SnakeGame();
     }
 
+    /// <summary>
+    /// Запрашивает у пользователя подтверждение выхода из программы.
+    /// </summary>
+    /// <returns><c>true</c>, если пользователь хочет продолжить работу; иначе <c>false</c>.</returns>
     static bool Game5()
     {
         char c;
@@ -67,6 +86,9 @@ class Program
         }
     }
 
+    /// <summary>
+    /// Главный метод программы: отображает меню и обрабатывает выбор пользователя.
+    /// </summary>
     static void Main()
     {
         bool working = true;

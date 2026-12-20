@@ -1,3 +1,6 @@
+/// <summary>
+/// Игра «Змейка»: управление змейкой на поле 20×20 с препятствиями и едой.
+/// </summary>
 static class Game
 {
     const int FRAME_DELAY_MS = 150;
@@ -9,6 +12,10 @@ static class Game
     const char SNAKE_BODY = '0';
     const char FOOD = '4';
 
+    /// <summary>
+    /// Выводит игровое поле в консоль: каждый символ поля печатается через пробел.
+    /// </summary>
+    /// <param name="field">Двумерное игровое поле, представленное массивом строк.</param>
     static void PrintField(char[][] field)
     {
         for (int i = 0; i < field.Length; i++)
@@ -19,6 +26,12 @@ static class Game
         }
     }
 
+    /// <summary>
+    /// Создаёт случайный набор препятствий на поле заданного размера.
+    /// </summary>
+    /// <param name="rows">Количество строк поля.</param>
+    /// <param name="cols">Количество столбцов поля.</param>
+    /// <returns>Массив координат препятствий; каждая координата — пара [строка, столбец].</returns>
     static int[][] RandomObstacles(int rows, int cols)
     {
         Random random = new Random();
@@ -39,6 +52,15 @@ static class Game
         return obstacles;
     }
 
+    /// <summary>
+    /// Выбирает случайную свободную клетку поля, не занятую препятствием или змейкой.
+    /// </summary>
+    /// <param name="rows">Количество строк поля.</param>
+    /// <param name="cols">Количество столбцов поля.</param>
+    /// <param name="obstacles">Координаты препятствий на поле.</param>
+    /// <param name="snake">Координаты клеток, занятых змейкой.</param>
+    /// <param name="random">Генератор случайных чисел.</param>
+    /// <returns>Координаты свободной клетки в виде пары [строка, столбец].</returns>
     static int[] RandomFreeCell(int rows, int cols, int[][] obstacles, List<int[]> snake, Random random)
     {
         int[] cell;
@@ -51,6 +73,14 @@ static class Game
         return cell;
     }
 
+    /// <summary>
+    /// Обрабатывает нажатия клавиш: меняет направление движения змейки,
+    /// ставит игру на паузу или завершает её.
+    /// </summary>
+    /// <param name="directionRow">Изменение координаты строки за один шаг змейки.</param>
+    /// <param name="directionCol">Изменение координаты столбца за один шаг змейки.</param>
+    /// <param name="paused">Признак паузы; переключается клавишей P.</param>
+    /// <param name="exit">Признак выхода из игры; устанавливается клавишей Esc.</param>
     static void Control(ref int directionRow, ref int directionCol, ref bool paused, ref bool exit)
     {
         bool directionChanged = false;
@@ -101,6 +131,10 @@ static class Game
         }
     }
 
+    /// <summary>
+    /// Запускает игру «Змейка»: управление стрелками, P — пауза, Esc — выход.
+    /// После проигрыша предлагает начать заново (R) или выйти (Esc).
+    /// </summary>
     public static void SnakeGame()
     {
         Random random = new Random();

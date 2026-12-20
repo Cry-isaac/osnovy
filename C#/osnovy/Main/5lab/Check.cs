@@ -1,5 +1,13 @@
+/// <summary>
+/// Вспомогательные методы для чтения и проверки пользовательского ввода с консоли.
+/// </summary>
 static class Check
 {
+    /// <summary>
+    /// Считывает с консоли число типа <see cref="double"/>.
+    /// Повторяет запрос, пока пользователь не введёт корректное число.
+    /// </summary>
+    /// <returns>Введённое пользователем число.</returns>
     public static double CheckNumber()
     {
         bool isNumber = false;
@@ -15,6 +23,11 @@ static class Check
         return number;
     }
 
+    /// <summary>
+    /// Запрашивает у пользователя размер массива и проверяет,
+    /// что значение находится в допустимом диапазоне.
+    /// </summary>
+    /// <returns>Размер массива — целое число от 0 до 1 000 000.</returns>
     public static int CheckListSize()
     {
         while (true)

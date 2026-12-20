@@ -1,8 +1,18 @@
 using System;
 using System.Globalization;
 
+/// <summary>
+/// Игра «Отгадай ответ»: программа вычисляет значение математического выражения,
+/// а пользователь должен угадать результат за ограниченное число попыток.
+/// </summary>
 static class MethodsGuessingGame
 {
+    /// <summary>
+    /// Проверяет корректность введённых параметров <paramref name="a"/> и <paramref name="b"/>.
+    /// </summary>
+    /// <param name="a">Угол в градусах; косинус угла не должен быть равен нулю.</param>
+    /// <param name="b">Число, модуль которого должен быть не меньше 1.</param>
+    /// <returns><c>true</c>, если параметры допустимы; иначе <c>false</c>.</returns>
     static bool CheckEnter(double a, double b)
     {
         double aRadians = a * Math.PI / 180;
@@ -22,6 +32,13 @@ static class MethodsGuessingGame
         return true;
     }
 
+    /// <summary>
+    /// Вычисляет значение выражения ((cos(π))^7 + √ln(b^4)) / sin^2(π/2 + a),
+    /// где угол <paramref name="a"/> задаётся в градусах.
+    /// </summary>
+    /// <param name="a">Угол в градусах.</param>
+    /// <param name="b">Число, для которого |b| ≥ 1.</param>
+    /// <returns>Результат вычисления, округлённый до двух знаков после запятой.</returns>
     static double Calculations(double a, double b)
     {
         const double PI = Math.PI;
@@ -35,6 +52,10 @@ static class MethodsGuessingGame
         return res;
     }
 
+    /// <summary>
+    /// Запускает игру: запрашивает параметры <c>a</c> и <c>b</c>,
+    /// вычисляет правильный ответ и даёт пользователю три попытки его угадать.
+    /// </summary>
     public static void GuessingGame()
     {
         double a = 0, b = 1;

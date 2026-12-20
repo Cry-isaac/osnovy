@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>5lab_2</name>
+    </assembly>
+    <members>
+        <member name="T:Check">
+            <summary>
+            Вспомогательные методы для чтения и проверки пользовательского ввода с консоли.
+            </summary>
+        </member>
+        <member name="M:Check.CheckNumber">
+            <summary>
+            Считывает с консоли число типа <see cref="T:System.Double"/>.
+            Повторяет запрос, пока пользователь не введёт корректное число.
+            </summary>
+            <returns>Введённое пользователем число.</returns>
+        </member>
+        <member name="M:Check.CheckListSize">
+            <summary>
+            Запрашивает у пользователя размер массива и проверяет,
+            что значение находится в допустимом диапазоне.
+            </summary>
+            <returns>Размер массива — целое число от 0 до 1 000 000.</returns>
+        </member>
+        <member name="T:Game">
+            <summary>
+            Игра «Змейка»: управление змейкой на поле 20×20 с препятствиями и едой.
+            </summary>
+        </member>
+        <member name="M:Game.PrintField(System.Char[][])">
+            <summary>
+            Выводит игровое поле в консоль: каждый символ поля печатается через пробел.
+            </summary>
+            <param name="field">Двумерное игровое поле, представленное массивом строк.</param>
+        </member>
+        <member name="M:Game.RandomObstacles(System.Int32,System.Int32)">
+            <summary>
+            Создаёт случайный набор препятствий на поле заданного размера.
+            </summary>
+            <param name="rows">Количество строк поля.</param>
+            <param name="cols">Количество столбцов поля.</param>
+            <returns>Массив координат препятствий; каждая координата — пара [строка, столбец].</returns>
+        </member>
+        <member name="M:Game.RandomFreeCell(System.Int32,System.Int32,System.Int32[][],System.Collections.Generic.List{System.Int32[]},System.Random)">
+            <summary>
+            Выбирает случайную свободную клетку поля, не занятую препятствием или змейкой.
+            </summary>
+            <param name="rows">Количество строк поля.</param>
+            <param name="cols">Количество столбцов поля.</param>
+            <param name="obstacles">Координаты препятствий на поле.</param>
+            <param name="snake">Координаты клеток, занятых змейкой.</param>
+            <param name="random">Генератор случайных чисел.</param>
+            <returns>Координаты свободной клетки в виде пары [строка, столбец].</returns>
+        </member>
+        <member name="M:Game.Control(System.Int32@,System.Int32@,System.Boolean@,System.Boolean@)">
+            <summary>
+            Обрабатывает нажатия клавиш: меняет направление движения змейки,
+            ставит игру на паузу или завершает её.
+            </summary>
+            <param name="directionRow">Изменение координаты строки за один шаг змейки.</param>
+            <param name="directionCol">Изменение координаты столбца за один шаг змейки.</param>
+            <param name="paused">Признак паузы; переключается клавишей P.</param>
+            <param name="exit">Признак выхода из игры; устанавливается клавишей Esc.</param>
+        </member>
+        <member name="M:Game.SnakeGame">
+            <summary>
+            Запускает игру «Змейка»: управление стрелками, P — пауза, Esc — выход.
+            После проигрыша предлагает начать заново (R) или выйти (Esc).
+            </summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Точка входа в программу и главное меню с учебными играми.
+            </summary>
+        </member>
+        <member name="M:Program.Game1">
+            <summary>
+            Запускает игру «Отгадай ответ».
+            </summary>
+        </member>
+        <member name="M:Program.Game2">
+            <summary>
+            Выводит информацию об авторе работы.
+            </summary>
+        </member>
+        <member name="M:Program.Game3">
+            <summary>
+            Запускает игру «Сортировка массива» с размером, введённым пользователем.
+            </summary>
+        </member>
+        <member name="M:Program.Game4">
+            <summary>
+            Запускает игру «Змейка».
+            </summary>
+        </member>
+        <member name="M:Program.Game5">
+            <summary>
+            Запрашивает у пользователя подтверждение выхода из программы.
+            </summary>
+            <returns><c>true</c>, если пользователь хочет продолжить работу; иначе <c>false</c>.</returns>
+        </member>
+        <member name="M:Program.Main">
+            <summary>
+            Главный метод программы: отображает меню и обрабатывает выбор пользователя.
+            </summary>
+        </member>
+        <member name="T:MethodsGuessingGame">
+            <summary>
+            Игра «Отгадай ответ»: программа вычисляет значение математического выражения,
+            а пользователь должен угадать результат за ограниченное число попыток.
+            </summary>
+        </member>
+        <member name="M:MethodsGuessingGame.CheckEnter(System.Double,System.Double)">
+            <summary>
+            Проверяет корректность введённых параметров <paramref name="a"/> и <paramref name="b"/>.
+            </summary>
+            <param name="a">Угол в градусах; косинус угла не должен быть равен нулю.</param>
+            <param name="b">Число, модуль которого должен быть не меньше 1.</param>
+            <returns><c>true</c>, если параметры допустимы; иначе <c>false</c>.</returns>
+        </member>
+        <member name="M:MethodsGuessingGame.Calculations(System.Double,System.Double)">
+            <summary>
+            Вычисляет значение выражения ((cos(π))^7 + √ln(b^4)) / sin^2(π/2 + a),
+            где угол <paramref name="a"/> задаётся в градусах.
+            </summary>
+            <param name="a">Угол в градусах.</param>
+            <param name="b">Число, для которого |b| ≥ 1.</param>
+            <returns>Результат вычисления, округлённый до двух знаков после запятой.</returns>
+        </member>
+        <member name="M:MethodsGuessingGame.GuessingGame">
+            <summary>
+            Запускает игру: запрашивает параметры <c>a</c> и <c>b</c>,
+            вычисляет правильный ответ и даёт пользователю три попытки его угадать.
+            </summary>
+        </member>
+        <member name="T:MethodsSortGame">
+            <summary>
+            Игра «Сортировка массива»: создаёт случайный массив заданного размера
+            и сравнивает время гномьей сортировки и сортировки выбором.
+            </summary>
+        </member>
+        <member name="M:MethodsSortGame.#ctor(System.Int32)">
+            <summary>
+            Создаёт экземпляр игры с массивом указанного размера.
+            </summary>
+            <param name="lenList">Размер создаваемого массива.</param>
+        </member>
+        <member name="M:MethodsSortGame.#ctor">
+            <summary>
+            Создаёт экземпляр игры с массивом размера по умолчанию (10 элементов).
+            </summary>
+        </member>
+        <member name="M:MethodsSortGame.RandomArray(System.Int32)">
+            <summary>
+            Создаёт массив случайных целых чисел в диапазоне от -10 до 9.
+            </summary>
+            <param name="n">Количество элементов массива.</param>
+            <returns>Массив из <paramref name="n"/> случайных чисел.</returns>
+        </member>
+        <member name="M:MethodsSortGame.OutputArray(System.Int32[])">
+            <summary>
+            Выводит массив в консоль, если его длина не превышает 10 элементов;
+            иначе выводит сообщение о невозможности вывода.
+            </summary>
+            <param name="a">Массив для вывода.</param>
+        </member>
+        <member name="M:MethodsSortGame.Swap(System.Int32[],System.Int32,System.Int32)">
+            <summary>
+            Меняет местами два элемента массива по указанным индексам.
+            </summary>
+            <param name="a">Массив, в котором выполняется обмен.</param>
+            <param name="i">Индекс первого элемента.</param>
+            <param name="j">Индекс второго элемента.</param>
+        </member>
+        <member name="M:MethodsSortGame.SelectionSort(System.Int32[])">
+            <summary>
+            Сортирует массив по возрастанию методом сортировки выбором.
+            </summary>
+            <param name="a">Массив, который нужно отсортировать.</param>
+        </member>
+        <member name="M:MethodsSortGame.GnomeSort(System.Int32[])">
+            <summary>
+            Сортирует массив по возрастанию гномьей сортировкой.
+            </summary>
+            <param name="a">Массив, который нужно отсортировать.</param>
+        </member>
+        <member name="M:MethodsSortGame.OutputResult(System.Int64,System.Int64)">
+            <summary>
+            Выводит в консоль результаты сравнения времени работы двух сортировок.
+            </summary>
+            <param name="timeSelection">Время сортировки выбором в миллисекундах.</param>
+            <param name="timeGnome">Время гномьей сортировки в миллисекундах.</param>
+        </member>
+        <member name="M:MethodsSortGame.SortGame">
+            <summary>
+            Запускает игру: выводит исходный массив, сортирует две его копии
+            гномьей сортировкой и сортировкой выбором, затем выводит результат и время.
+            </summary>
+        </member>
+    </members>
+</doc>
