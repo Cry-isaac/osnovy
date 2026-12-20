@@ -1,8 +1,21 @@
-using System;
 using System.Diagnostics;
 
-class SortGame
+class MethodsSortGame
 {
+
+    private int listSize;
+    private int[] array;
+
+    public MethodsSortGame(int lenList)
+    {
+        listSize = lenList;
+        array = RandomArray(listSize);
+    }
+
+    public MethodsSortGame() : this(10)
+    {
+    }
+
     static int[] RandomArray(int n)
     {
         int[] a = new int[n];
@@ -12,13 +25,6 @@ class SortGame
 
             a[i] = rnd.Next(-10, 10);
         return a;
-    }
-
-    static void Swap(int[] a, int i, int j)
-    {
-        int tmp = a[i];
-        a[i] = a[j];
-        a[j] = tmp;
     }
 
     static void OutputArray(int[] a)
@@ -32,6 +38,13 @@ class SortGame
         {
             Console.WriteLine("\nМассивы не могут быть выведены на экран, так как длина массива больше 10");
         }
+    }
+
+    static void Swap(int[] a, int i, int j)
+    {
+        int tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
     }
 
     static void SelectionSort(int[] a)
@@ -85,43 +98,18 @@ class SortGame
         }
     }
 
-    static int CheckListSize()
+    public void SortGame()
     {
-        while (true)
-        {
-            Console.Write("Введите размер массива: ");
-            double value = GuessingGame.CheckNumber();
-
-            if (value < 0)
-            {
-                Console.WriteLine("Длина не может быть меньше 0");
-                continue;
-            }
-
-            if (value > 1_000_000)
-            {
-                Console.WriteLine("Слишком большой размер массива");
-                continue;
-            }
-
-            return (int)value;
-        }
-    }
-
-    public void Run()
-    {
-        int listSize = CheckListSize();
-        int[] array1 = RandomArray(listSize);
-        int[] array2 = (int[])array1.Clone();
+        int[] array2 = (int[])array.Clone();
 
         if (listSize <= 10)
         {
-            Console.Write($"\nМассив до сортировки: ");
+            Console.Write($"\nМасив до сортировки: ");
         }
-        OutputArray(array1);
+        OutputArray(array);
 
         Stopwatch stopwatchGnome = Stopwatch.StartNew();
-        GnomeSort(array1);
+        GnomeSort(array);
         stopwatchGnome.Stop();
         long timeGnome = stopwatchGnome.ElapsedMilliseconds;
 
@@ -132,8 +120,8 @@ class SortGame
 
         if (listSize <= 10)
         {
-            Console.Write("\nМассив после сортировки: ");
-            OutputArray(array1);
+            Console.Write("\nМасив после сортировки: ");
+            OutputArray(array);
         }
         Console.WriteLine();
         OutputResult(timeSelection, timeGnome);

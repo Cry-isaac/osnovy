@@ -1,54 +1,69 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq.Expressions;
+using System.Diagnostics;
+using System.Threading;
+using System.Linq;
+using System.Runtime.CompilerServices;
 
 class Program
 {
-    private static readonly GuessingGame guessingGame = new GuessingGame();
-    private static readonly SortGame sortGame = new SortGame();
-    private static readonly Info info = new Info();
-    private static readonly SnakeGame snakeGame = new SnakeGame();
-    private static readonly Exit exit = new Exit();
+    private static int listSize = 10;
+    private static MethodsSortGame? sortGame;
 
     static void Game1()
     {
-        guessingGame.Run();
+        MethodsGuessingGame.GuessingGame();
     }
 
     static void Game2()
     {
-        info.Run();
+        Console.WriteLine();
+        Console.WriteLine("Никаноров Артемий Сергеевич - 09.03.01 ИВТ");
     }
 
     static void Game3()
     {
-        sortGame.Run();
+        listSize = Check.CheckListSize();
+        sortGame = new MethodsSortGame(listSize);
+        sortGame.SortGame();
     }
 
     static void Game4()
     {
-        snakeGame.Run();
+        Game.SnakeGame();
     }
 
     static bool Game5()
     {
-        return !exit.RequestExit();
-    }
-
-    static int ReadMenuChoice()
-    {
+        char c;
         while (true)
         {
-            string? input = Console.ReadLine();
-            if (input == null)
+            Console.WriteLine();
+            Console.WriteLine("Вы уверены, что хотите выйти? (д/н)");
+            bool t = char.TryParse(Console.ReadLine(), out c);
+            if (t)
             {
-                return 5;
+                switch (c)
+                {
+                    case 'д':
+                        return false;
+                    case 'н':
+                        return true;
+                    default:
+                        Console.WriteLine();
+                        Console.WriteLine("Неправильный ввод!");
+                        Console.WriteLine();
+                        break;
+                }
             }
-
-            if (int.TryParse(input, out int choice) && choice >= 1 && choice <= 5)
+            else
             {
-                return choice;
+                Console.WriteLine();
+                Console.WriteLine("Неправильный ввод!");
+                Console.WriteLine();
             }
-
-            Console.Write("Введите число от 1 до 5: ");
         }
     }
 
@@ -67,7 +82,7 @@ class Program
             Console.WriteLine("5. Выход");
             Console.Write("Выберите пункт меню: ");
 
-            int choicePlayer = ReadMenuChoice();
+            byte choicePlayer = (byte)Check.CheckNumber();
 
             switch (choicePlayer)
             {
@@ -89,6 +104,10 @@ class Program
 
                 case 5:
                     working = Game5();
+                    break;
+
+                default:
+                    Console.WriteLine("Введите корректный номер!");
                     break;
             }
         }

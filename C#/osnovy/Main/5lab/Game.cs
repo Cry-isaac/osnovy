@@ -1,5 +1,14 @@
-class SnakeGame
+static class Game
 {
+    const int FRAME_DELAY_MS = 150;
+    const int ROWS = 20;
+    const int COLS = 20;
+    const char EMPTY = '.';
+    const char OBSTACLE = '#';
+    const char SNAKE_HEAD = '$';
+    const char SNAKE_BODY = '0';
+    const char FOOD = '4';
+
     static void PrintField(char[][] field)
     {
         for (int i = 0; i < field.Length; i++)
@@ -92,17 +101,8 @@ class SnakeGame
         }
     }
 
-    public void Run()
+    public static void SnakeGame()
     {
-        const int FRAME_DELAY_MS = 150;
-        const int ROWS = 20;
-        const int COLS = 20;
-        const char EMPTY = '.';
-        const char OBSTACLE = '#';
-        const char SNAKE_HEAD = '$';
-        const char SNAKE_BODY = '0';
-        const char FOOD = '4';
-
         Random random = new Random();
         bool playAgain = true;
 
@@ -212,7 +212,7 @@ class SnakeGame
                 if (paused)
                     Console.WriteLine("ПАУЗА (P - продолжить, Esc - выход)          ");
                 else if (directionRow == 0 && directionCol == 0)
-                    Console.WriteLine("Нажмите стрелку или WASD для старта          ");
+                    Console.WriteLine("Нажмите стрелку для старта          ");
                 else
                     Console.WriteLine("Стрелки/WASD - движение, P - пауза, Esc - выход");
 
