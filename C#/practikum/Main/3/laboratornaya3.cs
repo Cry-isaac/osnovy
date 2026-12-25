@@ -7,6 +7,7 @@ using System.Text;
 class Program
 {
 
+    #region constants
     const string DATA_FOLDER = "data";
     const string REPORTS_FOLDER = "reports";
     const string TARIFFS_FILE = "tariffs.txt";
@@ -20,7 +21,21 @@ class Program
         get { return FindDataDirectory(); }
     }
 
-    static readonly string ReportsDirectory = Path.Combine(BaseDirectory, REPORTS_FOLDER);
+    static readonly string ReportsDirectory = ResolveReportsDirectory();
+    static string ResolveReportsDirectory()
+    {
+        string tempRoot = Path.GetTempPath();
+        bool isTemporaryRunfile =
+            BaseDirectory.StartsWith(tempRoot, StringComparison.OrdinalIgnoreCase) &&
+            BaseDirectory.IndexOf("runfile", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        if (isTemporaryRunfile)
+        {
+            return Path.Combine(Directory.GetCurrentDirectory(), REPORTS_FOLDER);
+        }
+
+        return Path.Combine(BaseDirectory, REPORTS_FOLDER);
+    }
 
     static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     static readonly CultureInfo RuCulture = new CultureInfo("ru-RU");
@@ -29,7 +44,7 @@ class Program
 
     static string lastReportText = "";
     static bool hasLastReport = false;
-
+    #endregion
     static double CheckNumber(string a, string error_max, string error_min, double min, double max = -1)
     {
         double number = 0;
@@ -149,7 +164,6 @@ class Program
             report.AppendLine(text);
         }
 
-        // В консоль — в русском формате, в файл — с точкой (InvariantCulture)
         void SayBoth(string consoleText, string reportText)
         {
             Console.WriteLine(consoleText);
@@ -217,9 +231,6 @@ class Program
         AppendJournal("Ручной расчёт", 1, finalCost);
     }
 
-
-    // Ищет папку data рядом с exe, в текущей папке и выше по дереву.
-    // Это нужно, когда exe запускается из bin\Debug, а data лежит в папке проекта.
     static string FindDataDirectory()
     {
         string[] starts = { BaseDirectory, Directory.GetCurrentDirectory() };
@@ -784,7 +795,6 @@ class Program
             report.AppendLine(text);
         }
 
-        // В консоль — в русском формате, в файл — с точкой (InvariantCulture)
         void SayBoth(string consoleText, string reportText)
         {
             Console.WriteLine(consoleText);

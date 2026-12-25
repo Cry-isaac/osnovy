@@ -6,31 +6,21 @@ using System.Text;
 
 class Program
 {
-
-    #region constants
     const string DATA_FOLDER = "data";
     const string REPORTS_FOLDER = "reports";
     const string TARIFFS_FILE = "tariffs.txt";
     const string SHIPMENTS_FILE = "shipments.csv";
-    const string ERRORS_LOG = "errors.log";
     const string JOURNAL_FILE = "journal.csv";
-    static readonly string BaseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+    const string ERRORS_FILE = "errors.log";
 
-    static string DataDirectory
-    {
-        get { return FindDataDirectory(); }
-    }
-
-    static readonly string ReportsDirectory = Path.Combine(BaseDirectory, REPORTS_FOLDER);
-
-    static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
-    static readonly CultureInfo RuCulture = new CultureInfo("ru-RU");
+    static readonly string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+    static readonly string dataDir = Path.Combine(baseDir, DATA_FOLDER);
+    static readonly string reportsDir = @"D:\Programs\Programing\Univer\C#\practikum\Main\3lab\reports";
+    static readonly CultureInfo invariant = CultureInfo.InvariantCulture;
 
     static TariffSettings settings = new TariffSettings();
-
     static string lastReportText = "";
-    static bool hasLastReport = false;
-    #endregion
+
     static double CheckNumber(string a, string error_max, string error_min, double min, double max = -1)
     {
         double number = 0;
@@ -97,32 +87,29 @@ class Program
         distance = CheckNumber(DISTANCE, distanceMaxError, distanceMinError, DISTANCE_MIN, DISTANCE_MAX);
 
         Console.WriteLine("Данные сохранены.\n");
-
     }
 
     static void SelectingAPlan(out double rate, out string rateName)
     {
-        const string PROMPT = "Тариф (1 - эконом, 2 - стандарт, 3 - экспресс): ";
-
         var RATES = new Dictionary<int, (string Name, double Coef)>
         {
             { 1, ("эконом", settings.EconomyMultiplier) },
-            { 2, ("стандарт", settings.StandardMultiplier) },
+            { 2, ("стандарт", 1.0) },
             { 3, ("экспресс", settings.ExpressMultiplier) }
         };
 
-        Console.Write(PROMPT);
+        Console.Write("Тариф (1 - эконом, 2 - стандарт, 3 - экспресс): ");
 
         byte choicePlayer = 2;
 
         while (!byte.TryParse(Console.ReadLine(), out choicePlayer) || !RATES.ContainsKey(choicePlayer))
         {
-            Console.Write("Введите корректное значение!\n" + PROMPT);
+            Console.Write("Введите корректное значение!\nТариф (1 - эконом, 2 - стандарт, 3 - экспресс): ");
         }
 
         rate = RATES[choicePlayer].Coef;
         rateName = RATES[choicePlayer].Name;
-        Console.WriteLine($"Выбран тариф «{rateName}», множитель {NumRu(rate)}.\n");
+        Console.WriteLine($"Выбран тариф «{rateName}», множитель {F(rate)}.\n");
     }
 
     static void ConfigureAllowances(out bool fragile, out bool insurance, out double price)
@@ -131,40 +118,20 @@ class Program
         const string PRICE = "Объявленная стоимость груза (руб.): ";
         const string ERROR_MIN = "Ошибка: {0} ниже предела, расчёт невозможен. Повторите ввод.";
 
-        fragile = CheckBool("Хрупкий груз? (д/н): ");
-        insurance = CheckBool("Страховать груз? (д/н): ");
+        fragile = CheckBool("Хрупкий груз? (д/н):");
+        insurance = CheckBool("Страховать груз? (д/н):");
 
         price = CheckNumber(PRICE, "", ERROR_MIN, PRICE_MIN);
         Console.WriteLine("Надбавки сохранены.\n");
-
     }
 
     static void Calculation(string rateName, double rate, bool fragile, bool insurance, double price, double weight, double volume, double distance)
     {
         const int SHIFT = 35;
 
-        var report = new StringBuilder();
-        void Say(string text = "")
-        {
-            Console.WriteLine(text);
-            report.AppendLine(text);
-        }
-
-        void SayBoth(string consoleText, string reportText)
-        {
-            Console.WriteLine(consoleText);
-            report.AppendLine(reportText);
-        }
-
-        void SayNum(string label, double value, string suffix = "", int shift = SHIFT)
-        {
-            Console.WriteLine(label + NumRu(value).PadLeft(shift) + suffix);
-            report.AppendLine(label + Num(value).PadLeft(shift) + suffix);
-        }
-
         string zoneRange;
         double zoneRate;
-        string zone = GetZone(distance, out zoneRate, out zoneRange);
+        string z = GetZone(distance, out zoneRate, out zoneRange);
 
         double volumeWeight = settings.VolumetricCoefficient * volume;
         double calculatedWeight = Math.Max(volumeWeight, weight);
@@ -176,23 +143,31 @@ class Program
         double deliveryInsurance = insurance ? price * settings.InsuranceRate : 0;
         double finalCost = deliveryRate + deliveryFragile + deliveryInsurance + settings.BaseFee;
 
+        var report = new StringBuilder();
+        void Say(string text = "")
+        {
+            Console.WriteLine(text);
+            report.AppendLine(text);
+        }
+
         Say();
         Say("--- Промежуточные расчёты ---");
-        SayNum("Объёмный вес", volumeWeight, " кг");
-        SayNum("Расчётный вес (наибольший)", calculatedWeight, " кг");
-        Say($"Зона расстояния {zone} {zoneRange}");
-        SayNum("Тариф зоны", zoneRate, " руб./(кг*км)");
-        SayNum("Плата за перевозку (базовая)", paymentForTransportation, " руб.");
-        SayBoth($"С учётом тарифа «{rateName}»{NumRu(deliveryRate),SHIFT} руб.",
-                $"С учётом тарифа «{rateName}»{Num(deliveryRate),SHIFT} руб.");
-        SayNum("Надбавка за хрупкость", deliveryFragile, " руб.");
-        SayNum("Страхование", deliveryInsurance, " руб.");
+        Say($"Объёмный вес{F(volumeWeight),SHIFT} кг");
+        Say($"Расчётный вес (наибольший){F(calculatedWeight),SHIFT} кг");
+        Say($"Зона расстояния {z} {zoneRange}");
+        Say($"Тариф зоны{F(zoneRate),SHIFT} руб./(кг*км)");
+        Say($"Плата за перевозку (базовая){F(paymentForTransportation),SHIFT} руб.");
+        Say($"С учётом тарифа «{rateName}»{F(deliveryRate),SHIFT} руб.");
+        Say($"Надбавка за хрупкость{F(deliveryFragile),SHIFT} руб.");
+        Say($"Страхование{F(deliveryInsurance),SHIFT} руб.");
 
-        Say("\n--- Результат --- ");
-        SayNum("Плата за подачу", settings.BaseFee, " руб.");
-        SayNum("Итоговая стоимость доставки", finalCost, " руб.", SHIFT - 1);
+        Say();
+        Say("--- Результат ---");
+        Say($"Плата за подачу{F(settings.BaseFee),SHIFT} руб.");
+        Say($"Итоговая стоимость доставки{F(finalCost),SHIFT} руб.");
 
-        Say("\n--- Интерпретация ---");
+        Say();
+        Say("--- Интерпретация ---");
         if (volumeWeight > weight)
         {
             Say("Оплата по объёмному весу (груз лёгкий, но объёмный).");
@@ -202,82 +177,24 @@ class Program
             Say("Оплата по обычному весу.");
         }
 
-        Say($"Зона: {zone} {zoneRange}.");
+        Say($"Зона: {z} {zoneRange}.");
 
         if (insurance && price < finalCost)
         {
             Say("Внимание: стоимость доставки превышает объявленную стоимость груза.");
         }
 
-        Say("\n--- Расчёт завершён ---\n");
+        Say();
+        Say("--- Расчёт завершён ---");
+        Say();
 
         lastReportText = report.ToString();
-        hasLastReport = true;
-
         AppendJournal("Ручной расчёт", 1, finalCost);
-    }
-
-    static string FindDataDirectory()
-    {
-        string[] starts = { BaseDirectory, Directory.GetCurrentDirectory() };
-        string fallback = "";
-
-        foreach (string start in starts)
-        {
-            DirectoryInfo dir;
-            try
-            {
-                dir = new DirectoryInfo(start);
-            }
-            catch (ArgumentException)
-            {
-                continue;
-            }
-
-            for (int level = 0; level < 8 && dir != null; level++)
-            {
-                string candidate = Path.Combine(dir.FullName, DATA_FOLDER);
-
-                if (Directory.Exists(candidate))
-                {
-                    if (File.Exists(Path.Combine(candidate, TARIFFS_FILE)) ||
-                        File.Exists(Path.Combine(candidate, SHIPMENTS_FILE)))
-                    {
-                        return candidate;
-                    }
-
-                    if (fallback.Length == 0)
-                    {
-                        fallback = candidate;
-                    }
-                }
-
-                dir = dir.Parent;
-            }
-        }
-
-        return fallback.Length > 0 ? fallback : Path.Combine(BaseDirectory, DATA_FOLDER);
-    }
-
-    static void EnsureReportsFolder()
-    {
-        try
-        {
-            Directory.CreateDirectory(ReportsDirectory);
-        }
-        catch (UnauthorizedAccessException)
-        {
-            Console.WriteLine($"Ошибка: нет прав на создание папки {ReportsDirectory}.");
-        }
-        catch (IOException)
-        {
-            Console.WriteLine($"Ошибка: не удалось создать папку {ReportsDirectory}.");
-        }
     }
 
     static TariffSettings LoadTariffs()
     {
-        string path = Path.Combine(DataDirectory, TARIFFS_FILE);
+        string path = Path.Combine(dataDir, TARIFFS_FILE);
         string shown = Path.Combine(DATA_FOLDER, TARIFFS_FILE);
         TariffSettings loaded = new TariffSettings();
 
@@ -287,12 +204,10 @@ class Program
             if (!tariffsFile.Exists)
             {
                 Console.WriteLine($"Файл параметров {shown} не найден. Используются значения по умолчанию.");
-                Console.WriteLine($"Путь поиска: {path}");
                 return loaded;
             }
 
             string[] lines = File.ReadAllLines(path, Encoding.UTF8);
-            var loadedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             int count = 0;
 
             for (int i = 0; i < lines.Length; i++)
@@ -303,73 +218,47 @@ class Program
                     continue;
                 }
 
-                int equalsIndex = line.IndexOf('=');
-                if (equalsIndex <= 0)
+                try
                 {
-                    LogError(TARIFFS_FILE, i + 1, "строка не содержит пары Ключ=Значение");
-                    continue;
+                    int equalsIndex = line.IndexOf('=');
+                    if (equalsIndex <= 0)
+                    {
+                        throw new FormatException("строка не содержит пары Ключ=Значение.");
+                    }
+
+                    string key = line.Substring(0, equalsIndex).Trim();
+                    string valueText = line.Substring(equalsIndex + 1).Trim();
+
+                    double value;
+                    if (!double.TryParse(valueText, NumberStyles.Float, invariant, out value))
+                    {
+                        throw new FormatException($"значение \"{valueText}\" не является числом.");
+                    }
+
+                    switch (key)
+                    {
+                        case "BaseFee": loaded.BaseFee = value; break;
+                        case "VolumetricCoefficient": loaded.VolumetricCoefficient = value; break;
+                        case "ZoneCityMaxKm": loaded.ZoneCityMaxKm = value; break;
+                        case "ZoneRegionMaxKm": loaded.ZoneRegionMaxKm = value; break;
+                        case "RateCity": loaded.RateCity = value; break;
+                        case "RateRegion": loaded.RateRegion = value; break;
+                        case "RateMain": loaded.RateMain = value; break;
+                        case "EconomyMultiplier": loaded.EconomyMultiplier = value; break;
+                        case "ExpressMultiplier": loaded.ExpressMultiplier = value; break;
+                        case "FragileRate": loaded.FragileRate = value; break;
+                        case "InsuranceRate": loaded.InsuranceRate = value; break;
+                        default:
+                            throw new FormatException($"неизвестный параметр \"{key}\".");
+                    }
+
+                    count++;
                 }
-
-                string key = line.Substring(0, equalsIndex).Trim();
-                string valueText = line.Substring(equalsIndex + 1).Trim();
-
-                double value;
-                if (!double.TryParse(valueText, NumberStyles.Float, Invariant, out value))
+                catch (FormatException ex)
                 {
-                    LogError(TARIFFS_FILE, i + 1, $"значение \"{valueText}\" не является числом");
-                    continue;
+                    Console.WriteLine($"Ошибка в строке {i + 1}: {ex.Message} Строка пропущена.");
+                    LogError(TARIFFS_FILE, i + 1, ex.Message);
                 }
-
-                switch (key)
-                {
-                    case "BaseFee": loaded.BaseFee = value; break;
-                    case "VolumetricCoefficient": loaded.VolumetricCoefficient = value; break;
-                    case "ZoneCityMaxKm": loaded.ZoneCityMaxKm = value; break;
-                    case "ZoneRegionMaxKm": loaded.ZoneRegionMaxKm = value; break;
-                    case "RateCity": loaded.RateCity = value; break;
-                    case "RateRegion": loaded.RateRegion = value; break;
-                    case "RateMain": loaded.RateMain = value; break;
-                    case "EconomyMultiplier": loaded.EconomyMultiplier = value; break;
-                    case "ExpressMultiplier": loaded.ExpressMultiplier = value; break;
-                    case "FragileRate": loaded.FragileRate = value; break;
-                    case "InsuranceRate": loaded.InsuranceRate = value; break;
-                    default:
-                        LogError(TARIFFS_FILE, i + 1, $"неизвестный параметр \"{key}\"");
-                        continue;
-                }
-
-                loadedKeys.Add(key);
-                count++;
-            }
-
-            string[] requiredKeys =
-            {
-                "BaseFee", "VolumetricCoefficient", "ZoneCityMaxKm", "ZoneRegionMaxKm",
-                "RateCity", "RateRegion", "RateMain", "EconomyMultiplier",
-                "ExpressMultiplier", "FragileRate", "InsuranceRate"
-            };
-
-            var missingKeys = new List<string>();
-            foreach (string requiredKey in requiredKeys)
-            {
-                if (!loadedKeys.Contains(requiredKey))
-                {
-                    missingKeys.Add(requiredKey);
-                }
-            }
-
-            if (missingKeys.Count > 0)
-            {
-                Console.WriteLine($"В файле параметров {shown} не загружены: {string.Join(", ", missingKeys)}. " +
-                                  "Для них используются значения по умолчанию.");
-            }
-
-            string reason;
-            if (!ValidateSettings(loaded, out reason))
-            {
-                LogError(TARIFFS_FILE, 0, reason);
-                Console.WriteLine($"Ошибка в файле параметров {shown}: {reason}. Используются значения по умолчанию.");
-                return new TariffSettings();
             }
 
             Console.WriteLine($"Файл параметров {shown} загружен ({count} значений).");
@@ -381,7 +270,7 @@ class Program
         }
         catch (DirectoryNotFoundException)
         {
-            Console.WriteLine($"Папка {DATA_FOLDER} не найдена (путь: {DataDirectory}). Используются значения по умолчанию.");
+            Console.WriteLine($"Папка {DATA_FOLDER} не найдена (путь: {dataDir}). Используются значения по умолчанию.");
         }
         catch (UnauthorizedAccessException)
         {
@@ -395,57 +284,31 @@ class Program
         return loaded;
     }
 
-    static bool ValidateSettings(TariffSettings s, out string reason)
+    static void EnsureReportsFolder()
     {
-        if (s.BaseFee < 0)
+        try
         {
-            reason = "плата за подачу не может быть отрицательной";
-            return false;
+            Directory.CreateDirectory(reportsDir);
         }
-        if (s.VolumetricCoefficient <= 0)
+        catch (UnauthorizedAccessException)
         {
-            reason = "коэффициент объёмного веса должен быть больше 0";
-            return false;
+            Console.WriteLine($"Ошибка: нет прав на создание папки {reportsDir}.");
         }
-        if (s.ZoneCityMaxKm <= 0 || s.ZoneRegionMaxKm <= s.ZoneCityMaxKm)
+        catch (IOException)
         {
-            reason = "границы зон расстояний заданы неверно";
-            return false;
+            Console.WriteLine($"Ошибка: не удалось создать папку {reportsDir}.");
         }
-        if (s.RateCity <= 0 || s.RateRegion <= 0 || s.RateMain <= 0)
-        {
-            reason = "тарифы зон должны быть больше 0";
-            return false;
-        }
-        if (s.EconomyMultiplier <= 0 || s.StandardMultiplier <= 0 || s.ExpressMultiplier <= 0)
-        {
-            reason = "множители тарифов должны быть больше 0";
-            return false;
-        }
-        if (s.FragileRate < 0 || s.FragileRate > 1)
-        {
-            reason = "надбавка за хрупкость должна быть в диапазоне 0..1";
-            return false;
-        }
-        if (s.InsuranceRate < 0 || s.InsuranceRate > 1)
-        {
-            reason = "ставка страхования должна быть в диапазоне 0..1";
-            return false;
-        }
-
-        reason = "";
-        return true;
     }
 
     static void LogError(string fileName, int lineNumber, string reason)
     {
         try
         {
-            Directory.CreateDirectory(ReportsDirectory);
+            Directory.CreateDirectory(reportsDir);
             string record = lineNumber > 0
                 ? $"{fileName}, строка {lineNumber}: {reason}"
                 : $"{fileName}: {reason}";
-            File.AppendAllText(Path.Combine(ReportsDirectory, ERRORS_LOG), record + Environment.NewLine, new UTF8Encoding(true));
+            File.AppendAllText(Path.Combine(reportsDir, ERRORS_FILE), record + Environment.NewLine, new UTF8Encoding(true));
         }
         catch (UnauthorizedAccessException)
         {
@@ -460,18 +323,18 @@ class Program
         if (distance < settings.ZoneCityMaxKm)
         {
             rate = settings.RateCity;
-            range = $"(0-{TrimNum(settings.ZoneCityMaxKm)} км)";
+            range = $"(0-{Trim(settings.ZoneCityMaxKm)} км)";
             return "городская";
         }
         if (distance < settings.ZoneRegionMaxKm)
         {
             rate = settings.RateRegion;
-            range = $"({TrimNum(settings.ZoneCityMaxKm)}-{TrimNum(settings.ZoneRegionMaxKm)} км)";
+            range = $"({Trim(settings.ZoneCityMaxKm)}-{Trim(settings.ZoneRegionMaxKm)} км)";
             return "региональная";
         }
 
         rate = settings.RateMain;
-        range = $"(>{TrimNum(settings.ZoneRegionMaxKm)} км)";
+        range = $"(>{Trim(settings.ZoneRegionMaxKm)} км)";
         return "магистральная";
     }
 
@@ -487,33 +350,28 @@ class Program
                 return settings.ExpressMultiplier;
             default:
                 name = "стандарт";
-                return settings.StandardMultiplier;
+                return 1.0;
         }
     }
 
-    static string Num(double value)
+    static string F(double value)
     {
-        return value.ToString("F2", Invariant);
+        return value.ToString("F2", invariant);
     }
 
-    static string NumRu(double value)
+    static string Trim(double value)
     {
-        return value.ToString("N2", RuCulture);
-    }
-
-    static string TrimNum(double value)
-    {
-        return value.ToString("0.##", Invariant);
+        return value.ToString("0.##", invariant);
     }
 
     static void AppendJournal(string operation, int records, double total)
     {
-        string journalPath = Path.Combine(ReportsDirectory, JOURNAL_FILE);
+        string journalPath = Path.Combine(reportsDir, JOURNAL_FILE);
         string shown = Path.Combine(REPORTS_FOLDER, JOURNAL_FILE);
 
         try
         {
-            Directory.CreateDirectory(ReportsDirectory);
+            Directory.CreateDirectory(reportsDir);
             bool needHeader = !File.Exists(journalPath) || new FileInfo(journalPath).Length == 0;
 
             using (StreamWriter writer = new StreamWriter(journalPath, true, new UTF8Encoding(true)))
@@ -522,7 +380,7 @@ class Program
                 {
                     writer.WriteLine("Дата;Операция;Записей;Итого");
                 }
-                writer.WriteLine($"{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", Invariant)};{operation};{records};{Num(total)}");
+                writer.WriteLine($"{DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", invariant)};{operation};{records};{F(total)}");
             }
         }
         catch (UnauthorizedAccessException)
@@ -538,7 +396,7 @@ class Program
     static double ParseDoubleField(string text, string fieldName)
     {
         double value;
-        if (!double.TryParse(text.Trim(), NumberStyles.Float, Invariant, out value))
+        if (!double.TryParse(text.Trim(), NumberStyles.Float, invariant, out value))
         {
             throw new FormatException($"{fieldName} \"{text.Trim()}\" не является числом.");
         }
@@ -556,7 +414,7 @@ class Program
         }
 
         int number;
-        if (!int.TryParse(fields[0].Trim(), NumberStyles.Integer, Invariant, out number))
+        if (!int.TryParse(fields[0].Trim(), NumberStyles.Integer, invariant, out number))
         {
             throw new FormatException($"номер \"{fields[0].Trim()}\" не является целым числом.");
         }
@@ -566,40 +424,42 @@ class Program
         double distance = ParseDoubleField(fields[3], "расстояние");
 
         int tariffCode;
-        if (!int.TryParse(fields[4].Trim(), NumberStyles.Integer, Invariant, out tariffCode))
+        if (!int.TryParse(fields[4].Trim(), NumberStyles.Integer, invariant, out tariffCode))
         {
             throw new FormatException($"тариф \"{fields[4].Trim()}\" не является целым числом.");
         }
 
         int fragileFlag;
-        if (!int.TryParse(fields[5].Trim(), NumberStyles.Integer, Invariant, out fragileFlag))
+        if (!int.TryParse(fields[5].Trim(), NumberStyles.Integer, invariant, out fragileFlag))
         {
-            throw new FormatException($"поле «хрупкий» \"{fields[5].Trim()}\" не является целым числом.");
+            throw new FormatException($"поле «Хрупкий» \"{fields[5].Trim()}\" не является целым числом.");
         }
 
         double declaredValue = ParseDoubleField(fields[6], "объявленная стоимость");
 
-        if (weight <= 0)
+        Shipment shipment = new Shipment();
+
+        if (weight <= shipment.MinWeight)
         {
             throw new FormatException("масса должна быть больше 0.");
         }
-        if (weight > 20_000)
+        if (weight > shipment.MaxWeight)
         {
             throw new FormatException("масса свыше 20 000 кг — требуется спецтранспорт, расчёт невозможен.");
         }
-        if (volume <= 0)
+        if (volume <= shipment.MinVolume)
         {
             throw new FormatException("объём должен быть больше 0.");
         }
-        if (volume > 90)
+        if (volume > shipment.MaxVolume)
         {
             throw new FormatException("объём свыше 90 м3 — расчёт невозможен.");
         }
-        if (distance <= 0)
+        if (distance <= shipment.MinDistance)
         {
             throw new FormatException("расстояние должно быть больше 0.");
         }
-        if (distance > 10_000)
+        if (distance > shipment.MaxDistance)
         {
             throw new FormatException("расстояние свыше 10 000 км — расчёт невозможен.");
         }
@@ -609,19 +469,18 @@ class Program
         }
         if (fragileFlag != 0 && fragileFlag != 1)
         {
-            throw new FormatException("поле «хрупкий» должно содержать 0 или 1.");
+            throw new FormatException("поле «Хрупкий» должно содержать 0 или 1.");
         }
 
         if (tariffCode < 1 || tariffCode > 3)
         {
             warnings++;
-            string warning = $"неизвестный код тарифа \"{tariffCode}\", применён тариф «стандарт»";
+            string warning = $"неизвестный код тарифа \"{tariffCode}\", применён тариф «стандарт».";
             LogError(SHIPMENTS_FILE, lineNumber, warning);
-            Console.WriteLine($"Предупреждение в строке {lineNumber}: {warning}.");
+            Console.WriteLine($"Предупреждение в строке {lineNumber}: {warning}");
             tariffCode = 2;
         }
 
-        Shipment shipment = new Shipment();
         shipment.Number = number;
         shipment.Weight = weight;
         shipment.Volume = volume;
@@ -656,20 +515,21 @@ class Program
         result.Surcharge = shipment.Fragile ? result.Transport * settings.FragileRate : 0;
         result.Insurance = shipment.DeclaredValue > 0 ? shipment.DeclaredValue * settings.InsuranceRate : 0;
         result.Total = result.Transport + result.Surcharge + result.Insurance + settings.BaseFee;
+
         return result;
     }
 
     static void BatchFromFile()
     {
-        string path = Path.Combine(DataDirectory, SHIPMENTS_FILE);
+        string path = Path.Combine(dataDir, SHIPMENTS_FILE);
         string shown = Path.Combine(DATA_FOLDER, SHIPMENTS_FILE);
 
         Console.WriteLine($"Чтение {shown}...");
 
-        if (!Directory.Exists(DataDirectory))
+        if (!Directory.Exists(dataDir))
         {
-            Console.WriteLine($"Папка {DATA_FOLDER} не найдена (путь: {DataDirectory}).");
-            Console.WriteLine("Создайте папку data и файл shipments.csv или введите данные вручную (пункты 1–3).");
+            Console.WriteLine($"Папка {DATA_FOLDER} не найдена (путь: {dataDir}).");
+            Console.WriteLine("Введите данные вручную (пункты 1–3) или создайте файл data\\shipments.csv.");
             return;
         }
         if (!File.Exists(path))
@@ -738,7 +598,7 @@ class Program
         }
         catch (DirectoryNotFoundException)
         {
-            Console.WriteLine($"Папка {DATA_FOLDER} не найдена (путь: {DataDirectory}).");
+            Console.WriteLine($"Папка {DATA_FOLDER} не найдена (путь: {dataDir}).");
             return;
         }
         catch (UnauthorizedAccessException)
@@ -755,18 +615,13 @@ class Program
         string processedMessage = $"Прочитано строк: {read}, обработано: {results.Count}, пропущено: {skipped}";
         if (skipped > 0 || warnings > 0)
         {
-            processedMessage += $" (см. {Path.Combine(REPORTS_FOLDER, ERRORS_LOG)}).";
+            processedMessage += $" (см. {Path.Combine(REPORTS_FOLDER, ERRORS_FILE)}).";
         }
         else
         {
             processedMessage += ".";
         }
         Console.WriteLine(processedMessage);
-
-        if (warnings > 0)
-        {
-            Console.WriteLine($"Предупреждений: {warnings}.");
-        }
 
         if (results.Count == 0)
         {
@@ -775,58 +630,41 @@ class Program
         }
 
         var report = new StringBuilder();
-        void Say(string text)
-        {
-            Console.WriteLine(text);
-            report.AppendLine(text);
-        }
 
-        void SayBoth(string consoleText, string reportText)
-        {
-            Console.WriteLine(consoleText);
-            report.AppendLine(reportText);
-        }
-
-        Say("");
-        Say("--- Расчёт партии ---");
+        Console.WriteLine();
+        Console.WriteLine("--- Расчёт партии ---");
+        report.AppendLine("--- Расчёт партии ---");
 
         string header = string.Format("{0,-4}{1,12}  {2,-15}{3,12}{4,11}{5,10}{6,16}",
             "№", "Расч. вес", "Зона", "Перевозка", "Надбавки", "Страх.", "Итого");
-        Say(header);
+        Console.WriteLine(header);
+        report.AppendLine(header);
 
         double batchTotal = 0;
-
         foreach (ShipmentResult result in results)
         {
             batchTotal += result.Total;
 
-            string rowConsole = string.Format("{0,-4}{1,12}  {2,-15}{3,12}{4,11}{5,10}{6,16}",
+            string row = string.Format("{0,-4}{1,12}  {2,-15}{3,12}{4,11}{5,10}{6,16}",
                 result.Data.Number,
-                NumRu(result.CalculatedWeight) + " кг",
+                F(result.CalculatedWeight) + " кг",
                 result.Zone,
-                NumRu(result.Transport),
-                NumRu(result.Surcharge),
-                NumRu(result.Insurance),
-                NumRu(result.Total) + " руб.");
-
-            string rowReport = string.Format("{0,-4}{1,12}  {2,-15}{3,12}{4,11}{5,10}{6,16}",
-                result.Data.Number,
-                Num(result.CalculatedWeight) + " кг",
-                result.Zone,
-                Num(result.Transport),
-                Num(result.Surcharge),
-                Num(result.Insurance),
-                Num(result.Total) + " руб.");
-
-            SayBoth(rowConsole, rowReport);
+                F(result.Transport),
+                F(result.Surcharge),
+                F(result.Insurance),
+                F(result.Total) + " руб.");
+            Console.WriteLine(row);
+            report.AppendLine(row);
         }
 
-        string totalLineConsole = "Итого по партии".PadRight(35) + NumRu(batchTotal).PadLeft(12) + " руб.";
-        string totalLineReport = "Итого по партии".PadRight(35) + Num(batchTotal).PadLeft(12) + " руб.";
-        SayBoth(totalLineConsole, totalLineReport);
+        string totalLine = "   Итого по партии".PadRight(66) + (F(batchTotal) + " руб.").PadLeft(16);
+        Console.WriteLine(totalLine);
+        report.AppendLine(totalLine);
 
-        Say("");
-        Say("--- Интерпретация ---");
+        Console.WriteLine();
+        Console.WriteLine("--- Интерпретация ---");
+        report.AppendLine();
+        report.AppendLine("--- Интерпретация ---");
 
         var volumePaid = new List<int>();
         foreach (ShipmentResult result in results)
@@ -837,40 +675,38 @@ class Program
             }
         }
 
-        if (volumePaid.Count > 0)
-        {
-            Say($"По объёмному весу оплачиваются грузы: {string.Join(", ", volumePaid)}.");
-        }
-        else
-        {
-            Say("Грузов, оплачиваемых по объёмному весу, нет.");
-        }
+        string interpretation = volumePaid.Count > 0
+            ? $"По объёмному весу оплачиваются грузы: {string.Join(", ", volumePaid)}."
+            : "Грузов, оплачиваемых по объёмному весу, нет.";
+        Console.WriteLine(interpretation);
+        report.AppendLine(interpretation);
 
         report.AppendLine();
         report.AppendLine("--- Детализация по грузам ---");
         foreach (ShipmentResult result in results)
         {
             report.AppendLine(
-                $"Груз {result.Data.Number}: масса {Num(result.Data.Weight)} кг, объём {Num(result.Data.Volume)} м3, " +
-                $"объёмный вес {Num(result.VolumeWeight)} кг, расчётный вес {Num(result.CalculatedWeight)} кг, " +
-                $"расстояние {Num(result.Data.Distance)} км, зона {result.Zone} {result.ZoneRange}, " +
-                $"тариф «{result.TariffName}» x{Num(result.TariffMultiplier)}, перевозка {Num(result.Transport)} руб., " +
-                $"надбавки {Num(result.Surcharge)} руб., страхование {Num(result.Insurance)} руб., итого {Num(result.Total)} руб.");
+                $"Груз {result.Data.Number}: масса {F(result.Data.Weight)} кг, объём {F(result.Data.Volume)} м3, " +
+                $"объёмный вес {F(result.VolumeWeight)} кг, расчётный вес {F(result.CalculatedWeight)} кг, " +
+                $"расстояние {F(result.Data.Distance)} км, зона {result.Zone} {result.ZoneRange}, " +
+                $"тариф «{result.TariffName}» x{F(result.TariffMultiplier)}, перевозка {F(result.Transport)} руб., " +
+                $"надбавки {F(result.Surcharge)} руб., страхование {F(result.Insurance)} руб., итого {F(result.Total)} руб.");
         }
 
         lastReportText = report.ToString();
-        hasLastReport = true;
 
         SaveInvoiceCsv(results, batchTotal);
         AppendJournal("Партия грузов", results.Count, batchTotal);
 
-        Console.WriteLine("\n--- Расчёт завершён ---\n");
+        Console.WriteLine();
+        Console.WriteLine("--- Расчёт завершён ---");
+        Console.WriteLine();
     }
 
     static void SaveInvoiceCsv(List<ShipmentResult> results, double batchTotal)
     {
-        string fileName = $"invoice_{DateTime.Now.ToString("yyyy-MM-dd_HH-mm", Invariant)}.csv";
-        string path = Path.Combine(ReportsDirectory, fileName);
+        string fileName = $"invoice_{DateTime.Now.ToString("yyyy-MM-dd_HH-mm", invariant)}.csv";
+        string path = Path.Combine(reportsDir, fileName);
         string shown = Path.Combine(REPORTS_FOLDER, fileName);
 
         var csv = new StringBuilder();
@@ -879,15 +715,15 @@ class Program
         foreach (ShipmentResult result in results)
         {
             csv.AppendLine(
-                $"{result.Data.Number};{Num(result.CalculatedWeight)};{result.Zone};" +
-                $"{Num(result.Transport)};{Num(result.Surcharge)};{Num(result.Insurance)};{Num(result.Total)}");
+                $"{result.Data.Number};{F(result.CalculatedWeight)};{result.Zone};" +
+                $"{F(result.Transport)};{F(result.Surcharge)};{F(result.Insurance)};{F(result.Total)}");
         }
 
-        csv.AppendLine($";;;;;Итого по партии;{Num(batchTotal)}");
+        csv.AppendLine($";;;;;Итого по партии;{F(batchTotal)}");
 
         try
         {
-            Directory.CreateDirectory(ReportsDirectory);
+            Directory.CreateDirectory(reportsDir);
             File.WriteAllText(path, csv.ToString(), new UTF8Encoding(true));
             Console.WriteLine($"Отчёт сохранён: {shown}");
         }
@@ -903,24 +739,24 @@ class Program
 
     static void SaveLastReportToText()
     {
-        if (!hasLastReport || lastReportText.Length == 0)
+        if (lastReportText.Length == 0)
         {
             Console.WriteLine("Нет расчётов для сохранения. Сначала выполните пункт 4 или 6.");
             return;
         }
 
-        string fileName = $"report_{DateTime.Now.ToString("yyyy-MM-dd_HH-mm", Invariant)}.txt";
-        string path = Path.Combine(ReportsDirectory, fileName);
+        string fileName = $"report_{DateTime.Now.ToString("yyyy-MM-dd_HH-mm", invariant)}.txt";
+        string path = Path.Combine(reportsDir, fileName);
         string shown = Path.Combine(REPORTS_FOLDER, fileName);
 
         try
         {
-            Directory.CreateDirectory(ReportsDirectory);
+            Directory.CreateDirectory(reportsDir);
 
             using (StreamWriter writer = new StreamWriter(path, false, new UTF8Encoding(true)))
             {
                 writer.WriteLine("ОТЧЁТ О СТОИМОСТИ АВТОДОСТАВКИ ГРУЗА");
-                writer.WriteLine($"Сформирован: {DateTime.Now.ToString("dd.MM.yyyy HH:mm", Invariant)}");
+                writer.WriteLine($"Дата формирования: {DateTime.Now.ToString("dd.MM.yyyy HH:mm", invariant)}");
                 writer.WriteLine(new string('=', 60));
                 writer.Write(lastReportText);
             }
@@ -934,13 +770,13 @@ class Program
 
             Console.WriteLine($"Отчёт сохранён: {shown}");
         }
+        catch (DirectoryNotFoundException)
+        {
+            Console.WriteLine($"Ошибка: папка {reportsDir} не найдена.");
+        }
         catch (UnauthorizedAccessException)
         {
             Console.WriteLine($"Ошибка: файл {shown} занят другой программой. Закройте его и повторите.");
-        }
-        catch (DirectoryNotFoundException)
-        {
-            Console.WriteLine($"Ошибка: папка {ReportsDirectory} не найдена.");
         }
         catch (IOException)
         {
@@ -994,21 +830,27 @@ class Program
                 case 3:
                     ConfigureAllowances(out fragile, out insurance, out price);
                     break;
+
                 case 4:
                     Calculation(rateName, rate, fragile, insurance, price, weight, volume, distance);
                     break;
+
                 case 5:
                     settings = LoadTariffs();
                     break;
+
                 case 6:
                     BatchFromFile();
                     break;
+
                 case 7:
                     SaveLastReportToText();
                     break;
+
                 case 0:
                     Console.WriteLine("Работа программы завершена.");
                     break;
+
                 default:
                     Console.WriteLine("Такого пункта меню нет.");
                     break;
@@ -1027,7 +869,6 @@ class TariffSettings
     public double RateRegion = 0.12;
     public double RateMain = 0.09;
     public double EconomyMultiplier = 0.8;
-    public double StandardMultiplier = 1.0;
     public double ExpressMultiplier = 1.5;
     public double FragileRate = 0.20;
     public double InsuranceRate = 0.01;
@@ -1035,6 +876,12 @@ class TariffSettings
 
 class Shipment
 {
+    public int MinWeight = 0;
+    public int MaxWeight = 20_000;
+    public int MinVolume = 0;
+    public int MaxVolume = 90;
+    public int MinDistance = 0;
+    public int MaxDistance = 10_000;
     public int Number;
     public double Weight;
     public double Volume;
@@ -1046,13 +893,13 @@ class Shipment
 
 class ShipmentResult
 {
-    public Shipment Data = new Shipment();
+    public Shipment Data;
     public double VolumeWeight;
     public double CalculatedWeight;
-    public string Zone = "";
-    public string ZoneRange = "";
+    public string Zone;
+    public string ZoneRange;
     public double ZoneRate;
-    public string TariffName = "";
+    public string TariffName;
     public double TariffMultiplier;
     public double Transport;
     public double Surcharge;

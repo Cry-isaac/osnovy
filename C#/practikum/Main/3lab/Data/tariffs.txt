@@ -1,0 +1,11 @@
+BaseFee=1500
+VolumetricCoefficient=250
+ZoneCityMaxKm=100
+ZoneRegionMaxKm=1000
+RateCity=0.20
+RateRegion=0.12
+RateMain=0.09
+EconomyMultiplier=0.8
+ExpressMultiplier=1.5
+FragileRate=0.20
+InsuranceRate=0.01
