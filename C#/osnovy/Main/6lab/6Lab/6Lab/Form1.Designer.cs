@@ -8,7 +8,7 @@
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Integration.ElementHost elementHostBackground;
         //-------------------------------------
-        private Panel panel1;
+        private Panel guessGame;
         private Label lblFormulaCaption;
         private Label lblFormula;
         private Label lblRules;
@@ -64,7 +64,8 @@
             button4 = new Button();
             button5 = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            panel1 = new Panel();
+            guessGame = new Panel();
+            info = new Panel();
             lblDetails = new Label();
             lblResult = new Label();
             lblResultCaption = new Label();
@@ -88,9 +89,14 @@
             lblFormula = new Label();
             lblFormulaCaption = new Label();
             gameTimer = new System.Windows.Forms.Timer(components);
+            infoLabel = new Label();
+            exitInfo = new Button();
+            pictureBox1 = new PictureBox();
             flowLayoutPanel1.SuspendLayout();
-            panel1.SuspendLayout();
+            guessGame.SuspendLayout();
+            info.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numAttempts).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // elementHostBackground
@@ -146,34 +152,43 @@
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Paint += flowLayoutPanel1_Paint;
             // 
-            // panel1
+            // guessGame
             // 
-            panel1.BackColor = SystemColors.Control;
-            panel1.Controls.Add(lblDetails);
-            panel1.Controls.Add(lblResult);
-            panel1.Controls.Add(lblResultCaption);
-            panel1.Controls.Add(lblControl);
-            panel1.Controls.Add(progressTime);
-            panel1.Controls.Add(lblTimer);
-            panel1.Controls.Add(lblAttempts);
-            panel1.Controls.Add(btnCheck);
-            panel1.Controls.Add(txtAnswer);
-            panel1.Controls.Add(lblAnswer);
-            panel1.Controls.Add(btnMenu);
-            panel1.Controls.Add(btnNew);
-            panel1.Controls.Add(btnStart);
-            panel1.Controls.Add(numAttempts);
-            panel1.Controls.Add(lblAttemptsInput);
-            panel1.Controls.Add(txtB);
-            panel1.Controls.Add(lblB);
-            panel1.Controls.Add(txtA);
-            panel1.Controls.Add(lblA);
-            panel1.Controls.Add(lblRules);
-            panel1.Controls.Add(lblFormula);
-            panel1.Controls.Add(lblFormulaCaption);
-            resources.ApplyResources(panel1, "panel1");
-            panel1.Name = "panel1";
-            panel1.Paint += panel1_Paint;
+            guessGame.BackColor = SystemColors.Control;
+            guessGame.Controls.Add(info);
+            guessGame.Controls.Add(lblDetails);
+            guessGame.Controls.Add(lblResult);
+            guessGame.Controls.Add(lblResultCaption);
+            guessGame.Controls.Add(lblControl);
+            guessGame.Controls.Add(progressTime);
+            guessGame.Controls.Add(lblTimer);
+            guessGame.Controls.Add(lblAttempts);
+            guessGame.Controls.Add(btnCheck);
+            guessGame.Controls.Add(txtAnswer);
+            guessGame.Controls.Add(lblAnswer);
+            guessGame.Controls.Add(btnMenu);
+            guessGame.Controls.Add(btnNew);
+            guessGame.Controls.Add(btnStart);
+            guessGame.Controls.Add(numAttempts);
+            guessGame.Controls.Add(lblAttemptsInput);
+            guessGame.Controls.Add(txtB);
+            guessGame.Controls.Add(lblB);
+            guessGame.Controls.Add(txtA);
+            guessGame.Controls.Add(lblA);
+            guessGame.Controls.Add(lblRules);
+            guessGame.Controls.Add(lblFormula);
+            guessGame.Controls.Add(lblFormulaCaption);
+            resources.ApplyResources(guessGame, "guessGame");
+            guessGame.Name = "guessGame";
+            guessGame.Paint += panel1_Paint;
+            // 
+            // info
+            // 
+            info.Controls.Add(pictureBox1);
+            info.Controls.Add(exitInfo);
+            info.Controls.Add(infoLabel);
+            resources.ApplyResources(info, "info");
+            info.Name = "info";
             // 
             // lblDetails
             // 
@@ -306,20 +321,40 @@
             // 
             gameTimer.Tick += gameTimer_Tick;
             // 
+            // infoLabel
+            // 
+            resources.ApplyResources(infoLabel, "infoLabel");
+            infoLabel.Name = "infoLabel";
+            // 
+            // exitInfo
+            // 
+            resources.ApplyResources(exitInfo, "exitInfo");
+            exitInfo.Name = "exitInfo";
+            exitInfo.UseVisualStyleBackColor = true;
+            // 
+            // pictureBox1
+            // 
+            resources.ApplyResources(pictureBox1, "pictureBox1");
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.TabStop = false;
+            // 
             // Form1
             // 
             resources.ApplyResources(this, "$this");
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(panel1);
+            Controls.Add(guessGame);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(elementHostBackground);
             Name = "Form1";
             FormClosed += Form1_FormClosed;
             Load += Form1_Load;
             flowLayoutPanel1.ResumeLayout(false);
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            guessGame.ResumeLayout(false);
+            guessGame.PerformLayout();
+            info.ResumeLayout(false);
+            info.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numAttempts).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -331,5 +366,9 @@
         private Button button4;
         private Button button5;
         private FlowLayoutPanel flowLayoutPanel1;
+        private Panel info;
+        private Label infoLabel;
+        private Button exitInfo;
+        private PictureBox pictureBox1;
     }
 }

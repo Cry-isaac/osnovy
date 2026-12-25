@@ -285,6 +285,102 @@
   <data name="&gt;&gt;flowLayoutPanel1.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
+  <data name="pictureBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 155</value>
+  </data>
+  <data name="pictureBox1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>255, 159</value>
+  </data>
+  <data name="pictureBox1.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;pictureBox1.Name" xml:space="preserve">
+    <value>pictureBox1</value>
+  </data>
+  <data name="&gt;&gt;pictureBox1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;pictureBox1.Parent" xml:space="preserve">
+    <value>info</value>
+  </data>
+  <data name="&gt;&gt;pictureBox1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="exitInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>23, 22</value>
+  </data>
+  <data name="exitInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>94, 29</value>
+  </data>
+  <data name="exitInfo.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="exitInfo.Text" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="&gt;&gt;exitInfo.Name" xml:space="preserve">
+    <value>exitInfo</value>
+  </data>
+  <data name="&gt;&gt;exitInfo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;exitInfo.Parent" xml:space="preserve">
+    <value>info</value>
+  </data>
+  <data name="&gt;&gt;exitInfo.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="infoLabel.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="infoLabel.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 318</value>
+  </data>
+  <data name="infoLabel.Size" type="System.Drawing.Size, System.Drawing">
+    <value>255, 20</value>
+  </data>
+  <data name="infoLabel.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="infoLabel.Text" xml:space="preserve">
+    <value>Никаноров Артемий 6102-090301D</value>
+  </data>
+  <data name="&gt;&gt;infoLabel.Name" xml:space="preserve">
+    <value>infoLabel</value>
+  </data>
+  <data name="&gt;&gt;infoLabel.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;infoLabel.Parent" xml:space="preserve">
+    <value>info</value>
+  </data>
+  <data name="&gt;&gt;infoLabel.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="info.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="info.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="info.Size" type="System.Drawing.Size, System.Drawing">
+    <value>980, 538</value>
+  </data>
+  <data name="info.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="&gt;&gt;info.Name" xml:space="preserve">
+    <value>info</value>
+  </data>
+  <data name="&gt;&gt;info.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;info.Parent" xml:space="preserve">
+    <value>guessGame</value>
+  </data>
+  <data name="&gt;&gt;info.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
   <data name="lblDetails.Location" type="System.Drawing.Point, System.Drawing">
     <value>20, 452</value>
   </data>
@@ -304,10 +400,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblDetails.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblDetails.ZOrder" xml:space="preserve">
-    <value>0</value>
+    <value>1</value>
   </data>
   <data name="lblResult.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 10.5pt, style=Bold</value>
@@ -331,10 +427,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblResult.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblResult.ZOrder" xml:space="preserve">
-    <value>1</value>
+    <value>2</value>
   </data>
   <data name="lblResultCaption.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -358,10 +454,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblResultCaption.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblResultCaption.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>3</value>
   </data>
   <data name="lblControl.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -385,10 +481,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblControl.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblControl.ZOrder" xml:space="preserve">
-    <value>3</value>
+    <value>4</value>
   </data>
   <data name="progressTime.Location" type="System.Drawing.Point, System.Drawing">
     <value>20, 344</value>
@@ -406,10 +502,10 @@
     <value>System.Windows.Forms.ProgressBar, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;progressTime.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;progressTime.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>5</value>
   </data>
   <data name="lblTimer.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -433,10 +529,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblTimer.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblTimer.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>6</value>
   </data>
   <data name="lblAttempts.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -460,10 +556,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblAttempts.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblAttempts.ZOrder" xml:space="preserve">
-    <value>6</value>
+    <value>7</value>
   </data>
   <data name="btnCheck.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -487,10 +583,10 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCheck.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;btnCheck.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>8</value>
   </data>
   <data name="txtAnswer.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -520,10 +616,10 @@
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtAnswer.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;txtAnswer.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>9</value>
   </data>
   <data name="lblAnswer.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -547,10 +643,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblAnswer.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblAnswer.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>10</value>
   </data>
   <data name="btnMenu.Location" type="System.Drawing.Point, System.Drawing">
     <value>848, 6</value>
@@ -571,10 +667,10 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnMenu.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;btnMenu.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>11</value>
   </data>
   <data name="btnNew.Location" type="System.Drawing.Point, System.Drawing">
     <value>340, 202</value>
@@ -595,10 +691,10 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnNew.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;btnNew.ZOrder" xml:space="preserve">
-    <value>11</value>
+    <value>12</value>
   </data>
   <data name="btnStart.Location" type="System.Drawing.Point, System.Drawing">
     <value>210, 202</value>
@@ -619,10 +715,10 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStart.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;btnStart.ZOrder" xml:space="preserve">
-    <value>12</value>
+    <value>13</value>
   </data>
   <data name="numAttempts.Location" type="System.Drawing.Point, System.Drawing">
     <value>210, 166</value>
@@ -640,10 +736,10 @@
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numAttempts.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;numAttempts.ZOrder" xml:space="preserve">
-    <value>13</value>
+    <value>14</value>
   </data>
   <data name="lblAttemptsInput.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -667,10 +763,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblAttemptsInput.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblAttemptsInput.ZOrder" xml:space="preserve">
-    <value>14</value>
+    <value>15</value>
   </data>
   <data name="txtB.Location" type="System.Drawing.Point, System.Drawing">
     <value>210, 134</value>
@@ -697,10 +793,10 @@
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtB.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;txtB.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>16</value>
   </data>
   <data name="lblB.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -724,10 +820,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblB.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblB.ZOrder" xml:space="preserve">
-    <value>16</value>
+    <value>17</value>
   </data>
   <data name="txtA.Location" type="System.Drawing.Point, System.Drawing">
     <value>210, 102</value>
@@ -754,10 +850,10 @@
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtA.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;txtA.ZOrder" xml:space="preserve">
-    <value>17</value>
+    <value>18</value>
   </data>
   <data name="lblA.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -781,10 +877,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblA.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblA.ZOrder" xml:space="preserve">
-    <value>18</value>
+    <value>19</value>
   </data>
   <data name="lblRules.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -808,10 +904,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblRules.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblRules.ZOrder" xml:space="preserve">
-    <value>19</value>
+    <value>20</value>
   </data>
   <data name="lblFormula.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -838,10 +934,10 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblFormula.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblFormula.ZOrder" xml:space="preserve">
-    <value>20</value>
+    <value>21</value>
   </data>
   <data name="lblFormulaCaption.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -865,36 +961,33 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lblFormulaCaption.Parent" xml:space="preserve">
-    <value>panel1</value>
+    <value>guessGame</value>
   </data>
   <data name="&gt;&gt;lblFormulaCaption.ZOrder" xml:space="preserve">
-    <value>21</value>
+    <value>22</value>
   </data>
-  <data name="panel1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+  <data name="guessGame.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
-  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="guessGame.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="guessGame.Size" type="System.Drawing.Size, System.Drawing">
     <value>980, 538</value>
   </data>
-  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
+  <data name="guessGame.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
   </data>
-  <data name="panel1.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;guessGame.Name" xml:space="preserve">
+    <value>guessGame</value>
   </data>
-  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
+  <data name="&gt;&gt;guessGame.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
+  <data name="&gt;&gt;guessGame.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;guessGame.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <metadata name="gameTimer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">

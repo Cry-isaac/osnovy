@@ -18,7 +18,8 @@ namespace _6Lab
         {
             InitializeComponent();
             elementHostBackground.Child = new _6Lab.Controls.BackgroundVideo();
-            panel1.BringToFront();
+            guessGame.BringToFront();
+            info.BringToFront();
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -34,24 +35,40 @@ namespace _6Lab
 
         private void button1_Click(object sender, EventArgs e)
         {
-            ShowGame();
+            ShowGuessingGame();
         }
 
-        private void ShowGame()
+        private void ShowGuessingGame()
         {
             flowLayoutPanel1.Visible = false;
-            panel1.Visible = true;
-            panel1.BringToFront();
+            guessGame.Visible = true;
+            guessGame.BringToFront();
             ResetToSetup();
             txtA.Focus();
+        }
+
+        private void ShowInfo()
+        {
+            flowLayoutPanel1.Visible = false;
+            info.Visible = true;
+            info.BringToFront();
+            ResetToSetup();
+            infoLabel.Focus();
         }
 
         private void ShowMenu()
         {
             StopRound();
-            panel1.Visible = false;
+            guessGame.Visible = false;
+            info.Visible = false;
             flowLayoutPanel1.Visible = true;
             flowLayoutPanel1.BringToFront();
+        }
+
+        private void exitInfo_Click(object? sender, EventArgs e)
+        {
+            ShowMenu();
+            button4.Focus();
         }
 
         private void btnMenu_Click(object? sender, EventArgs e)
@@ -79,7 +96,7 @@ namespace _6Lab
 
         private void button4_Click(object sender, EventArgs e)
         {
-
+            ShowInfo();
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -103,7 +120,7 @@ namespace _6Lab
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            
+
         }
         //--------------------------------------------
         private void ResetToSetup()
@@ -397,6 +414,16 @@ namespace _6Lab
         private static string FormatNumber(double value)
         {
             return value.ToString("0.00", CultureInfo.CurrentCulture);
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
         }
 
         private enum RoundOutcome
